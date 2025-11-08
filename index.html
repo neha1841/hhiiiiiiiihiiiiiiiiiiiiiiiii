@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Operation: Aneurysm - Heart Surgery Simulation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #e6f2ff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 20px;
+    }
+    #game-area {
+      padding: 20px;
+    }
+    .step {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 600px;
+      transition: all 0.3s ease;
+    }
+    .step h2 {
+      color: #023e8a;
+    }
+    .step p {
+      font-size: 16px;
+    }
+    button {
+      background: #00b4d8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0096c7;
+    }
+    #status {
+      font-weight: bold;
+      margin-top: 20px;
+      color: #03045e;
+    }
+    .tooltip {
+      display: inline-block;
+      position: relative;
+    }
+    .tooltip:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🫀 Operation: Aneurysm</h1>
+    <p>Assist Dr. Six Seven in a safe and educational heart surgery!</p>
+  </header>
+
+  <div id="game-area">
+    <div class="step" id="step1">
+      <h2>Step 1: Scrub In</h2>
+      <p>Before entering the operating room, scrub your hands for 2 minutes and sterilize your tools.</p>
+      <button onclick="nextStep(2)">✅ Scrub Complete</button>
+    </div>
+
+    <div class="step" id="step2" style="display:none;">
+      <h2>Step 2: Locate the Aneurysm</h2>
+      <p>Use the scanner to identify the bulge in the aorta. This is the aneurysm.</p>
+      <div class="tooltip" data-tip="An aneurysm is a weakened area in a blood vessel that bulges outward.">
+        🩺 What is an aneurysm?
+      </div>
+      <button onclick="nextStep(3)">🔍 Aneurysm Found</button>
+    </div>
+
+    <div class="step" id="step3" style="display:none;">
+      <h2>Step 3: Clamp and Repair</h2>
+      <p>Clamp the aorta above and below the aneurysm. Carefully remove the damaged section and replace it with a synthetic graft.</p>
+      <button onclick="nextStep(4)">🛠️ Graft Inserted</button>
+    </div>
+
+    <div class="step" id="step4" style="display:none;">
+      <h2>Step 4: Suture and Close</h2>
+      <p>Use fine sutures to close the incision. Monitor the heart rate and ensure stability.</p>
+      <button onclick="nextStep(5)">🧵 Surgery Complete</button>
+    </div>
+
+    <div class="step" id="step5" style="display:none;">
+      <h2>Recovery Room</h2>
+      <p>Patient Ava Pulse is stable. Review post-op care and complete the quiz to earn your badge!</p>
+      <button onclick="showStatus()">🎉 Finish</button>
+    </div>
+
+    <p id="status">Status: Awaiting action...</p>
+  </div>
+
+  <audio id="beep" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+  <script>
+    const beep = document.getElementById('beep');
+    function nextStep(stepNum) {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`step${i}`).style.display = 'none';
+      }
+      document.getElementById(`step${stepNum}`).style.display = 'block';
+      beep.play();
+      document.getElementById('status').textContent = `Status: Step ${stepNum} in progress...`;
+    }
+
+    function showStatus() {
+      beep.play();
+      document.getElementById('status').textContent = "✅ Surgery complete! Ava Pulse is recovering well.";
+    }
+  </script>
+</body>
+</html>
